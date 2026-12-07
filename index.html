@@ -70,8 +70,10 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>Kebijakan Privasi — SholatQ</h1>
-      <p class="muted">Terakhir diperbarui: 15 November 2026 · Last updated: November 15, 2026</p>
+      <h1 data-lang="id" class="visible">Kebijakan Privasi — SholatQ</h1>
+      <h1 data-lang="en">Privacy Policy — SholatQ</h1>
+      <p class="muted visible" data-lang="id">Terakhir diperbarui: 25 November 2026</p>
+      <p class="muted" data-lang="en">Last updated: November 25, 2026</p>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-id" class="active" onclick="setLang('id')">Bahasa Indonesia</button>
         <button id="btn-en" onclick="setLang('en')">English</button>
@@ -101,7 +103,7 @@
       <ul>
         <li><strong>Lokasi (<code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code>)</strong> — opsional, hanya diminta saat kamu mengetuk tombol <em>Gunakan lokasi saya</em> atau menghitung arah kiblat dari posisi perangkat. Koordinat dipakai untuk mencocokkan kabupaten/kota terdekat dan menghitung arah kiblat menuju Ka'bah, dan tidak disimpan di server kami.</li>
         <li><strong>Sensor gerak &amp; magnetik (akselerometer &amp; magnetometer)</strong> — dipakai hanya saat tab Arah Kiblat aktif untuk menampilkan kompas secara langsung. Data sensor diproses lokal di perangkat dan tidak dikirim ke mana pun.</li>
-        <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>)</strong> — opsional (Android 13+), hanya diminta jika kamu mengaktifkan <em>Notifikasi Jadwal Sholat</em> di menu Pengaturan untuk menampilkan jadwal dan hitung mundur waktu sholat berikutnya.</li>
+        <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>)</strong> — opsional (Android 13+), digunakan jika kamu mengaktifkan <em>Notifikasi Jadwal Sholat</em> di menu Pengaturan untuk menampilkan jadwal dan hitung mundur waktu sholat berikutnya, serta untuk menerima pemberitahuan informasi atau pembaruan Aplikasi.</li>
         <li><strong>Akses internet</strong> — digunakan untuk mengambil jadwal sholat, daftar kab/kota, tanggal Hijriyah, dan arah kiblat dari sumber data resmi, serta pemeriksaan pembaruan aplikasi dan analitik.</li>
       </ul>
       <p>Aplikasi tidak mengakses kontak, kamera, mikrofon, galeri, maupun pesanmu.</p>
@@ -111,6 +113,7 @@
       <ul>
         <li><strong>API Muslim (<code>api.myquran.com</code> — sumber Kementerian Agama RI)</strong> — menyediakan data jadwal sholat harian/bulanan, daftar kabupaten/kota, kalender Hijriyah, dan perhitungan arah kiblat.</li>
         <li><strong>Firebase Analytics</strong> — mencatat event pembukaan aplikasi (<code>open_sholat_q</code>) beserta ID instalasi anonim, merek/model perangkat, sistem operasi, dan versi aplikasi untuk membantu pengembangan dan perbaikan Aplikasi.</li>
+        <li><strong>Firebase Cloud Messaging (FCM)</strong> — berlangganan topik pengumuman umum dan informasi pembaruan Aplikasi tanpa menautkannya ke akun pribadi.</li>
         <li><strong>Firebase Remote Config &amp; Google Play Core</strong> — dipakai untuk memeriksa versi minimum aplikasi yang didukung dan memfasilitasi pembaruan aplikasi (In-App Update) serta permintaan rating (In-App Review).</li>
       </ul>
       <ul>
@@ -164,7 +167,7 @@
       <ul>
         <li><strong>Location (<code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code>)</strong> — optional, requested only when you tap <em>Use my current location</em> or calculate the Qibla direction from your device position. Coordinates are used to match the nearest city/regency and compute the Qibla bearing toward the Kaaba, and are not stored on our servers.</li>
         <li><strong>Motion &amp; magnetic sensors (accelerometer &amp; magnetometer)</strong> — used only while the Qibla tab is active to display a live compass. Sensor data is processed locally on your device and is never sent off-device.</li>
-        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>)</strong> — optional (Android 13+), requested only if you enable <em>Prayer Schedule Notification</em> in Settings to show upcoming prayer times and a live countdown.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>)</strong> — optional (Android 13+), used when you enable <em>Prayer Schedule Notification</em> in Settings to show upcoming prayer times and a live countdown, and to receive general announcements or App update notices.</li>
         <li><strong>Internet access</strong> — used to fetch prayer schedules, city lists, Hijri dates, and Qibla bearings from the schedule provider, as well as app version checks and analytics.</li>
       </ul>
       <p>The App does not access your contacts, camera, microphone, photos, or messages.</p>
@@ -174,6 +177,7 @@
       <ul>
         <li><strong>API Muslim (<code>api.myquran.com</code> — Ministry of Religious Affairs of Indonesia data)</strong> — provides daily/monthly prayer schedules, city/regency lists, Hijri calendar dates, and Qibla bearing calculations.</li>
         <li><strong>Firebase Analytics</strong> — records an app-open event (<code>open_sholat_q</code>) with an anonymous installation ID, device brand/model, operating system, and app version to help us improve the App.</li>
+        <li><strong>Firebase Cloud Messaging (FCM)</strong> — subscribes to general announcement and App update topics without linking to any personal user account.</li>
         <li><strong>Firebase Remote Config &amp; Google Play Core</strong> — used to check the minimum supported app version and provide Google Play In-App Updates and In-App Review prompts.</li>
       </ul>
       <ul>
@@ -205,13 +209,17 @@
     </section>
 
     <footer>
-      <p class="muted">© 2026 devQ — SholatQ. Jadwal Sholat &amp; Arah Kiblat.</p>
+      <p class="muted visible" data-lang="id">© 2026 devQ — SholatQ. Jadwal Sholat &amp; Arah Kiblat.</p>
+      <p class="muted" data-lang="en">© 2026 devQ — SholatQ. Prayer Times &amp; Qibla Direction.</p>
     </footer>
   </div>
 
   <script>
     function setLang(lang) {
       document.documentElement.lang = lang;
+      document.title = lang === 'en'
+        ? 'Privacy Policy — SholatQ'
+        : 'Kebijakan Privasi — SholatQ';
       document.querySelectorAll('[data-lang]').forEach(function (el) {
         el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
       });
